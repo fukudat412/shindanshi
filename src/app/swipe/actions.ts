@@ -13,6 +13,8 @@ export async function recordSwipeAnswer(
   questionId: string,
   answer: boolean,
 ): Promise<SwipeStat> {
+  // Server Action はクライアントから何でも受け取れるので、形を確かめてから使う
+  if (typeof answer !== "boolean") throw new Error("回答の形式が正しくありません");
   const question = swipeQuestions.find((q) => q.id === questionId);
   if (!question) throw new Error("問題が見つかりません");
   const userId = await getCurrentUserId();
@@ -27,8 +29,12 @@ export async function recordSwipeAnswer(
     update: { ...next, lastAnsweredAt: new Date() },
     create: { userId, questionId, ...next },
   });
-  // 学習統計・連続学習日数にも数える
-  await recordDailyActivity();
+  // 学習統計・連続学習日数にも数える。回答は保存済みなので、失敗しても回答は失敗扱いにしない
+  try {
+    await recordDailyActivity();
+  } catch (error) {
+    console.error("Failed to record daily activity:", error);
+  }
   return next;
 }
 

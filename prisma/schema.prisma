@@ -392,7 +392,6 @@ model DiagnosisAnswer {
   user       User                @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([userId, questionId])
-  @@index([userId])
   @@map("diagnosis_answers")
 }
 
@@ -416,7 +415,6 @@ model SwipeStat {
   user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([userId, questionId])
-  @@index([userId])
   @@map("swipe_stats")
 }
 
@@ -429,6 +427,5 @@ model FocusTopic {
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([userId, tag])
-  @@index([userId])
   @@map("focus_topics")
 }
