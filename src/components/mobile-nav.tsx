@@ -25,7 +25,7 @@ export function MobileNav() {
   const pathname = usePathname();
 
   return (
-    <div className="md:hidden">
+    <div className="xl:hidden">
       {/* ハンバーガーボタン */}
       <button
         onClick={() => setIsOpen(!isOpen)}

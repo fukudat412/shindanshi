@@ -307,10 +307,10 @@ export function SwipeClient({
   const showResult = !!answered || revealed;
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-start">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-start">
       <section aria-label="問題" className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex gap-1 overflow-x-auto" role="group" aria-label="科目">
+          <div className="flex max-w-full gap-1 overflow-x-auto" role="group" aria-label="科目">
             {(["all", ...subjectCodes] as const).map((code) => (
               <Button
                 key={code}

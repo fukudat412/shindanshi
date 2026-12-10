@@ -37,7 +37,7 @@ export default function RootLayout({
         <Providers>
           <header className="sticky top-0 z-50 border-b border-border/50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
             <nav className="container mx-auto px-4 py-4 flex items-center justify-between">
-              <div className="flex items-center gap-8">
+              <div className="flex items-center gap-6">
                 <Link
                   href="/"
                   className="font-bold text-lg text-primary hover:text-primary/80 transition-colors flex items-center gap-2"
@@ -49,7 +49,7 @@ export default function RootLayout({
                 </Link>
 
                 {/* デスクトップナビゲーション */}
-                <div className="hidden md:flex items-center gap-1">
+                <div className="hidden xl:flex items-center gap-0.5">
                   <NavLink href="/today" label="今日のキュー" />
                   <NavLink href="/subjects" label="科目一覧" />
                   <NavLink href="/exams" label="過去問演習" />
@@ -70,7 +70,7 @@ export default function RootLayout({
                 {/* デスクトップ管理リンク */}
                 <Link
                   href="/admin"
-                  className="hidden md:inline-flex text-sm text-muted-foreground hover:text-foreground transition-colors px-3 py-1.5 rounded-md hover:bg-muted"
+                  className="hidden xl:inline-flex whitespace-nowrap text-sm text-muted-foreground hover:text-foreground transition-colors px-3 py-1.5 rounded-md hover:bg-muted"
                 >
                   管理
                 </Link>
