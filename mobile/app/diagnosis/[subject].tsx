@@ -1,5 +1,5 @@
 // 模試の出題。答えと自信を選んで「次へ」。解答中は正解を出さない
-import { router, Stack, useLocalSearchParams } from "expo-router";
+import { Redirect, router, Stack, useLocalSearchParams } from "expo-router";
 import { useEffect, useRef, useState, type ComponentRef } from "react";
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { diagnosisQuestions } from "@/lib/diagnosis/questions";
@@ -9,7 +9,7 @@ import {
   confidenceLabels,
   type DiagnosisConfidence,
 } from "@/lib/diagnosis/scoring";
-import { subjectCodes, tagSubject, topicTagName, type SubjectCode } from "@/lib/topic-tags";
+import { subjectCodes, tagSubject, topicTagName } from "@/lib/topic-tags";
 import { readDiagnosisAnswers, readStartedAt } from "@app/saved";
 import { keys, useSaved } from "@app/storage";
 import { usePalette } from "@app/theme";
@@ -22,14 +22,16 @@ export default function DiagnosisQuizScreen() {
   const { subject } = useLocalSearchParams<{ subject: string }>();
   const [, , answersLoaded] = useSaved(keys.diagnosisAnswers, readDiagnosisAnswers);
   const [, , startedLoaded] = useSaved(keys.diagnosisStartedAt, readStartedAt);
-  if (!answersLoaded || !startedLoaded) return <ActivityIndicator style={{ marginTop: 48 }} />;
+  if (!answersLoaded || !startedLoaded) return <ActivityIndicator style={s.loading} />;
+  // 「all」は全科目を通して出す。それ以外で科目コードでなければ入口に戻す
+  if (subject !== "all" && !subjectCodes.some((c) => c === subject))
+    return <Redirect href="/diagnosis" />;
   return <DiagnosisQuiz subject={subject} />;
 }
 
 function DiagnosisQuiz({ subject }: { subject: string }) {
   const c = usePalette();
-  // 科目コードでなければ（"all" など）全科目を通して出す
-  const code = subjectCodes.find((s) => s === subject) as SubjectCode | undefined;
+  const code = subjectCodes.find((s) => s === subject);
   const list = code ? diagnosisQuestions.filter((q) => q.subject === code) : diagnosisQuestions;
 
   const [answers, setAnswers] = useSaved(keys.diagnosisAnswers, readDiagnosisAnswers);
@@ -68,15 +70,15 @@ function DiagnosisQuiz({ subject }: { subject: string }) {
   const commit = () => {
     if (!canCommit) return;
     if (!startedAt) setStartedAt(new Date().toISOString());
-    const prev = answers[q.id];
     const elapsed = Math.round((Date.now() - shownAt.current) / 1000);
+    // 見直しで同じ問題に答え直すと、解答時間は前回の分に足す
     setAnswers((cur) => ({
       ...cur,
       [q.id]: {
         questionId: q.id,
         choice: draft.choice ?? null,
         confidence: draft.choice === null ? "NONE" : (draft.confidence ?? "GUESS"),
-        seconds: Math.min(elapsed + (prev?.seconds ?? 0), 3600),
+        seconds: Math.min(elapsed + (cur[q.id]?.seconds ?? 0), 3600),
       },
     }));
   };
@@ -88,6 +90,7 @@ function DiagnosisQuiz({ subject }: { subject: string }) {
     else router.replace("/diagnosis/result");
   };
 
+  // 答えと自信がそろっていなければ、途中の選択は残さずに戻る（サイトと同じ）
   const back = () => {
     if (canCommit) commit();
     open(pos - 1);
@@ -213,6 +216,7 @@ function DiagnosisQuiz({ subject }: { subject: string }) {
 }
 
 const s = StyleSheet.create({
+  loading: { marginTop: 48 },
   page: { flex: 1 },
   body: { padding: 16, gap: 12, paddingBottom: 24 },
   progress: { fontSize: 13, fontVariant: ["tabular-nums"] },
