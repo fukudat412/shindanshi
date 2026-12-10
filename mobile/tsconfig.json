@@ -1,0 +1,24 @@
+{
+  // expo/tsconfig.base と同じ設定を直接書く。サイトの vitest（tests/mobile）は mobile/node_modules が
+  // ない状態でもこのファイルを読むので、extends で node_modules の中を指さない
+  "compilerOptions": {
+    "allowJs": true,
+    "esModuleInterop": true,
+    "jsx": "react-jsx",
+    "lib": ["DOM", "ESNext"],
+    "module": "preserve",
+    "moduleDetection": "force",
+    "moduleResolution": "bundler",
+    "customConditions": ["react-native"],
+    "noEmit": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "target": "ESNext",
+    "strict": true,
+    // 採点・出題の規則と問題データはサイトのものをそのまま使う（../src/lib, ../data/study-tools）
+    "paths": {
+      "@/*": ["../src/*"]
+    }
+  },
+  "exclude": ["node_modules", "ios", "metro.config.js"]
+}

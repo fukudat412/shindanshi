@@ -1,5 +1,6 @@
 // 実力診断模試の採点。正答率に加えて、自信の度合いで重みづけた「定着度」と、
 // 自信ありで間違えた「思い込み」の数を出す。
+// iOS アプリ（mobile/）もこのファイルをそのまま使うので、npm パッケージやサイト専用のファイルは import しない。
 import type { DiagnosisQuestion } from "@/lib/diagnosis/questions";
 import {
   tagSubjects,

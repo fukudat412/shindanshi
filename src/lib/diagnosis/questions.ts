@@ -1,5 +1,5 @@
 // 実力診断模試の問題（7科目×8問）。本体は data/study-tools/diagnosis-questions.json で、
-// サイトと将来のスマホアプリの両方が同じ JSON を読む。形の検証は tests/lib/study-tools-data.test.ts
+// サイトと iOS アプリ（mobile/）の両方が同じ JSON を読む。形の検証は tests/lib/study-tools-data.test.ts
 import data from "../../../data/study-tools/diagnosis-questions.json";
 import type { SubjectCode } from "@/lib/topic-tags";
 
