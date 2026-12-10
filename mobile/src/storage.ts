@@ -38,10 +38,16 @@ function entry(key: string, read: (raw: unknown) => unknown): Entry {
   return e;
 }
 
+// 書き込みは1本ずつ順に行う（後から書いた値が先に終わって古い値で上書きされないように）
+let queue: Promise<unknown> = Promise.resolve();
+
 function write(key: string, e: Entry, value: unknown) {
   e.value = value;
   e.listeners.forEach((l) => l());
-  AsyncStorage.setItem(key, JSON.stringify(value)).catch(() => {});
+  const text = JSON.stringify(value);
+  queue = queue
+    .then(() => AsyncStorage.setItem(key, text))
+    .catch((error) => console.warn(`記録を保存できませんでした（${key}）`, error));
 }
 
 export function useSaved<T>(key: string, read: (raw: unknown) => T) {
