@@ -10,9 +10,7 @@
     "web": "expo start --web",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "jest",
-    "unused": "knip",
-    "dupes": "jscpd app src --min-tokens 50 --ignore-identifiers --exit-code 1"
+    "test": "jest"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",

@@ -42,7 +42,7 @@ export function readSwipeFilter(raw: unknown): SwipeFilter {
     ? (saved.subject as SubjectCode)
     : "all";
   const mode =
-    typeof saved.mode === "string" && saved.mode in swipeModeLabels
+    typeof saved.mode === "string" && Object.hasOwn(swipeModeLabels, saved.mode)
       ? (saved.mode as SwipeFilter["mode"])
       : "weak";
   return { subject, mode };

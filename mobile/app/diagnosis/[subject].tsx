@@ -1,7 +1,7 @@
 // 模試の出題。答えと自信を選んで「次へ」。解答中は正解を出さない
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { useEffect, useRef, useState, type ComponentRef } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { diagnosisQuestions } from "@/lib/diagnosis/questions";
 import {
   CHOICE_KANA,
@@ -17,9 +17,18 @@ import { usePalette } from "@app/theme";
 type Draft = { choice: number | null | undefined; confidence: DiagnosisConfidence | null };
 const CONFIDENCES: DiagnosisConfidence[] = ["SURE", "VAGUE", "GUESS"];
 
-export default function DiagnosisQuiz() {
-  const c = usePalette();
+// 解答を読み終えてから出題する（どこまで解いたかで始める問題が決まるため）
+export default function DiagnosisQuizScreen() {
   const { subject } = useLocalSearchParams<{ subject: string }>();
+  const [, , answersLoaded] = useSaved(keys.diagnosisAnswers, readDiagnosisAnswers);
+  const [, , startedLoaded] = useSaved(keys.diagnosisStartedAt, readStartedAt);
+  if (!answersLoaded || !startedLoaded) return <ActivityIndicator style={{ marginTop: 48 }} />;
+  return <DiagnosisQuiz subject={subject} />;
+}
+
+function DiagnosisQuiz({ subject }: { subject: string }) {
+  const c = usePalette();
+  // 科目コードでなければ（"all" など）全科目を通して出す
   const code = subjectCodes.find((s) => s === subject) as SubjectCode | undefined;
   const list = code ? diagnosisQuestions.filter((q) => q.subject === code) : diagnosisQuestions;
 

@@ -63,3 +63,9 @@ describe("readStartedAt", () => {
     expect(readStartedAt(3)).toBeNull();
   });
 });
+
+describe("readSwipeFilter（継承プロパティ）", () => {
+  it("toString などのモード名は受け付けない", () => {
+    expect(readSwipeFilter({ mode: "toString" }).mode).toBe("weak");
+  });
+});

@@ -11,34 +11,35 @@ export const keys = {
   diagnosisStartedAt: "diagnosis/started-at",
 } as const;
 
-type Entry = { value: unknown; loaded: boolean; listeners: Set<() => void> };
+type Entry = { value: unknown; loaded: boolean; ready: Promise<void>; listeners: Set<() => void> };
 const entries = new Map<string, Entry>();
 
 function entry(key: string, read: (raw: unknown) => unknown): Entry {
-  let e = entries.get(key);
-  if (!e) {
-    const created: Entry = { value: read(undefined), loaded: false, listeners: new Set() };
-    entries.set(key, created);
-    AsyncStorage.getItem(key)
-      .then((text) => {
-        // 読み終わる前に書かれていたら、書いた値を優先する
-        if (text && !created.loaded) created.value = read(JSON.parse(text));
-      })
-      .catch(() => {
-        // 読めない記録は無かったことにして、新しく始める
-      })
-      .finally(() => {
-        created.loaded = true;
-        created.listeners.forEach((l) => l());
-      });
-    e = created;
-  }
+  const found = entries.get(key);
+  if (found) return found;
+  const e: Entry = {
+    value: read(undefined),
+    loaded: false,
+    ready: Promise.resolve(),
+    listeners: new Set(),
+  };
+  e.ready = AsyncStorage.getItem(key)
+    .then((text) => {
+      if (text) e.value = read(JSON.parse(text));
+    })
+    .catch(() => {
+      // 読めない記録は無かったことにして、新しく始める
+    })
+    .finally(() => {
+      e.loaded = true;
+      e.listeners.forEach((l) => l());
+    });
+  entries.set(key, e);
   return e;
 }
 
 function write(key: string, e: Entry, value: unknown) {
   e.value = value;
-  e.loaded = true;
   e.listeners.forEach((l) => l());
   AsyncStorage.setItem(key, JSON.stringify(value)).catch(() => {});
 }
@@ -56,8 +57,13 @@ export function useSaved<T>(key: string, read: (raw: unknown) => T) {
   const loaded = useSyncExternalStore(subscribe, () => e.loaded);
 
   const save = useCallback(
-    (next: T | ((cur: T) => T)) =>
-      write(key, e, typeof next === "function" ? (next as (cur: T) => T)(e.value as T) : next),
+    (next: T | ((cur: T) => T)) => {
+      const apply = () =>
+        write(key, e, typeof next === "function" ? (next as (cur: T) => T)(e.value as T) : next);
+      // 読み終わる前の更新は、読んだ値に重ねる（保存済みの記録を空で上書きしない）
+      if (e.loaded) apply();
+      else void e.ready.then(apply);
+    },
     [e, key],
   );
 
