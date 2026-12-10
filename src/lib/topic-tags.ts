@@ -1,6 +1,6 @@
 // 実力診断模試とスワイプ○×で共通に使う論点タグ（shindanshi-tags/v1）。
 // 形式は「科目コード.論点」（例 FIN.fin-inv）。小論点は「科目.論点.トピック」。
-// 本体は data/study-tools/topic-tags.json（サイトと将来のスマホアプリで共通）
+// 本体は data/study-tools/topic-tags.json（サイトと iOS アプリ（mobile/）で共通）
 import data from "../../data/study-tools/topic-tags.json";
 
 export type SubjectCode = "ECO" | "FIN" | "MGT" | "OPS" | "LAW" | "IT" | "SME";

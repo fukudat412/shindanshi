@@ -1,0 +1,10 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    // 採点・出題の規則と問題データはサイトのものをそのまま使う（../src/lib, ../data/study-tools）
+    "paths": {
+      "@/*": ["../src/*"]
+    }
+  }
+}

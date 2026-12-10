@@ -1,4 +1,5 @@
 // スワイプ○×の出題と集計。乱数は引数で渡せる（既定は Math.random）
+// iOS アプリ（mobile/）もこのファイルをそのまま使うので、npm パッケージやサイト専用のファイルは import しない。
 import type { SwipeQuestion } from "@/lib/swipe/questions";
 import { shuffle } from "@/lib/shuffle";
 import { tagSubjects, topicTagName, type SubjectCode } from "@/lib/topic-tags";
