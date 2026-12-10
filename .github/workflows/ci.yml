@@ -67,3 +67,37 @@ jobs:
           DATABASE_URL: "postgresql://placeholder:placeholder@localhost:5432/placeholder"
           NEXTAUTH_SECRET: "placeholder-secret-for-build"
           NEXTAUTH_URL: "http://localhost:3000"
+
+  mobile:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: 'mobile/.nvmrc'
+          cache: 'npm'
+          cache-dependency-path: 'mobile/package-lock.json'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run ESLint
+        run: npx eslint .
+
+      - name: Run TypeScript type check
+        run: npx tsc --noEmit
+
+      - name: Run unit tests
+        run: npx jest --ci
+
+      - name: Bundle for iOS
+        run: npx expo export --platform ios --output-dir dist
+        env:
+          EXPO_NO_TELEMETRY: "1"

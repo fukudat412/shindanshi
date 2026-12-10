@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "診断士",
+    "slug": "shindanshi",
+    "scheme": "shindanshi",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "jp.felixaltus.shindanshi",
+      "config": { "usesNonExemptEncryption": false }
+    },
+    "android": {
+      "package": "jp.felixaltus.shindanshi"
+    },
+    "web": {
+      "output": "single"
+    },
+    "updates": {
+      "enabled": false
+    },
+    "plugins": ["expo-router"],
+    "experiments": {
+      "typedRoutes": true,
+      "tsconfigPaths": true
+    }
+  }
+}

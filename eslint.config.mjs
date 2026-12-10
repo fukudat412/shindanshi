@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Prisma Client の生成物（npx prisma generate で作られる）
     "src/generated/**",
+    // iPhone アプリは mobile/ の中で、自分の設定で確かめる
+    "mobile/**",
   ]),
 ]);
 
