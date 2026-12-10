@@ -40,7 +40,7 @@ export default function RootLayout({
               <div className="flex items-center gap-6">
                 <Link
                   href="/"
-                  className="font-bold text-lg text-primary hover:text-primary/80 transition-colors flex items-center gap-2"
+                  className="shrink-0 whitespace-nowrap font-bold text-lg text-primary hover:text-primary/80 transition-colors flex items-center gap-2"
                 >
                   <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-primary text-primary-foreground text-sm font-bold">
                     診
