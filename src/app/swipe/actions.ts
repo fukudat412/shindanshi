@@ -18,6 +18,8 @@ export async function recordSwipeAnswer(
   const userId = await getCurrentUserId();
   const key = { userId_questionId: { userId, questionId } };
 
+  // 読んでから書くので、同じ問題をほぼ同時に2回答えると片方の更新が消え得る。
+  // 一人で使うサイトで、出題は直近の問題を避けるため、ここは割り切る
   const existing = await prisma.swipeStat.findUnique({ where: key });
   const next = applySwipeAnswer(existing ?? undefined, answer === question.answer);
   await prisma.swipeStat.upsert({
@@ -34,12 +36,10 @@ export async function recordSwipeAnswer(
 export async function toggleFocusTopic(tag: string) {
   if (!isTopicTag(tag)) throw new Error("論点タグが正しくありません");
   const userId = await getCurrentUserId();
-  const key = { userId_tag: { userId, tag } };
-  const existing = await prisma.focusTopic.findUnique({ where: key });
-  if (existing) {
-    await prisma.focusTopic.delete({ where: key });
-  } else {
-    await prisma.focusTopic.create({ data: { userId, tag } });
+  // 連打や別タブと重なっても一意制約違反・not found にならないよう、消せなければ足す
+  const { count } = await prisma.focusTopic.deleteMany({ where: { userId, tag } });
+  if (count === 0) {
+    await prisma.focusTopic.createMany({ data: [{ userId, tag }], skipDuplicates: true });
   }
   revalidatePath("/swipe");
 }
