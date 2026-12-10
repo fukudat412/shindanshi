@@ -25,6 +25,9 @@ model User {
   examAttempts  ExamAttempt[]
   bookmarks        Bookmark[]
   dailyActivities  DailyActivity[]
+  diagnosisAnswers DiagnosisAnswer[]
+  swipeStats       SwipeStat[]
+  focusTopics      FocusTopic[]
 
   @@map("users")
 }
@@ -374,4 +377,58 @@ enum MockExamStatus {
   PAUSED       // 一時停止中
   COMPLETED    // 完了
   ABANDONED    // 放棄
+}
+
+// 実力診断模試の解答。問題は src/lib/diagnosis/questions.ts にあり、questionId はその id（例 ECO-01）
+model DiagnosisAnswer {
+  id         String              @id @default(cuid())
+  userId     String              @map("user_id")
+  questionId String              @map("question_id")
+  choice     Int? // options の添字（0〜3）。null = わからない
+  confidence DiagnosisConfidence
+  seconds    Int                 @default(0) // この問題に使った時間（秒）
+  createdAt  DateTime            @default(now()) @map("created_at")
+  updatedAt  DateTime            @updatedAt @map("updated_at")
+  user       User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, questionId])
+  @@index([userId])
+  @@map("diagnosis_answers")
+}
+
+enum DiagnosisConfidence {
+  SURE // 自信あり
+  VAGUE // うろ覚え
+  GUESS // 勘
+  NONE // わからない
+}
+
+// スワイプ○×の問題ごとの記録。問題は src/lib/swipe/questions.ts にあり、questionId はその id（例 fin-17）
+model SwipeStat {
+  id             String   @id @default(cuid())
+  userId         String   @map("user_id")
+  questionId     String   @map("question_id")
+  attempts       Int      @default(0)
+  correct        Int      @default(0)
+  streak         Int      @default(0) // 連続正解数
+  lastCorrect    Boolean? @map("last_correct")
+  lastAnsweredAt DateTime @default(now()) @map("last_answered_at")
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, questionId])
+  @@index([userId])
+  @@map("swipe_stats")
+}
+
+// 重点にする論点（例 FIN.fin-inv）。スワイプ○×の苦手優先で多めに出す
+model FocusTopic {
+  id        String   @id @default(cuid())
+  userId    String   @map("user_id")
+  tag       String
+  createdAt DateTime @default(now()) @map("created_at")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, tag])
+  @@index([userId])
+  @@map("focus_topics")
 }
