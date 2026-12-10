@@ -133,6 +133,18 @@ export function parseRecords(raw: unknown): AppRecords {
   return records;
 }
 
+// 端末に保存してあった文字列から記録を作る。何も保存されていなければ空の記録。
+// JSON として読めないときや知らない schema（新しい版のアプリが書いたものなど）は例外にする。
+// 空の記録で始めると次の保存で端末の記録を消してしまうので、呼ぶ側は読み込みを止める
+export function recordsFromStoredText(text: string | null): AppRecords {
+  if (text === null || text === "") return emptyRecords();
+  const raw: unknown = JSON.parse(text);
+  if (!isObject(raw) || raw.schema !== RECORDS_SCHEMA) {
+    throw new Error("保存されている記録の形が、このアプリの知らないものです");
+  }
+  return parseRecords(raw);
+}
+
 // 模試を解き始めた時刻を残す（すでにあればそのまま）
 export function startDiagnosis(records: AppRecords, now: Date): AppRecords {
   if (records.diagnosis.startedAt) return records;

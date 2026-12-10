@@ -32,7 +32,7 @@ export function RecordsProvider({
     loadRecords()
       .catch(() => {
         // 空の記録で始めると、次の保存で端末の記録を上書きしてしまうので、ここで止める
-        setLoadError("記録を読み込めませんでした。アプリを開き直してください。");
+        setLoadError("記録を読み込めませんでした。端末の記録を消さないよう、ここで止めています。");
         return null;
       })
       .then((loaded) => {

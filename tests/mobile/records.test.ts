@@ -5,6 +5,7 @@ import {
   addFocusTopics,
   emptyRecords,
   parseRecords,
+  recordsFromStoredText,
   recordSwipeAnswer,
   resetDiagnosis,
   resetSwipe,
@@ -62,6 +63,15 @@ describe("アプリの解答記録", () => {
     expect(Object.keys(r.swipe.stats)).toEqual([sq.id]);
     expect(r.swipe.focus).toEqual(["FIN.fin-inv"]);
     expect(r.swipe.prefs).toEqual(DEFAULT_SWIPE_PREFS);
+  });
+
+  it("端末に何もなければ空の記録で始め、読めない記録や知らない schema は上書きしないよう例外にする", () => {
+    expect(recordsFromStoredText(null)).toEqual(emptyRecords());
+    const saved = recordSwipeAnswer(emptyRecords(), sq.id, true);
+    expect(recordsFromStoredText(JSON.stringify(saved))).toEqual(saved);
+    expect(() => recordsFromStoredText("{壊れた")).toThrow();
+    expect(() => recordsFromStoredText(JSON.stringify({ schema: "shindanshi-app-records/v2" }))).toThrow();
+    expect(() => recordsFromStoredText("[]")).toThrow();
   });
 
   it("模試を解き始めた時刻は最初の1回だけ残し、リセットで消える", () => {
