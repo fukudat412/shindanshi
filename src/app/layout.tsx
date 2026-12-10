@@ -37,10 +37,10 @@ export default function RootLayout({
         <Providers>
           <header className="sticky top-0 z-50 border-b border-border/50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
             <nav className="container mx-auto px-4 py-4 flex items-center justify-between">
-              <div className="flex items-center gap-8">
+              <div className="flex items-center gap-6">
                 <Link
                   href="/"
-                  className="font-bold text-lg text-primary hover:text-primary/80 transition-colors flex items-center gap-2"
+                  className="shrink-0 whitespace-nowrap font-bold text-lg text-primary hover:text-primary/80 transition-colors flex items-center gap-2"
                 >
                   <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-primary text-primary-foreground text-sm font-bold">
                     診
@@ -49,12 +49,14 @@ export default function RootLayout({
                 </Link>
 
                 {/* デスクトップナビゲーション */}
-                <div className="hidden md:flex items-center gap-1">
+                <div className="hidden xl:flex items-center gap-0.5">
                   <NavLink href="/today" label="今日のキュー" />
                   <NavLink href="/subjects" label="科目一覧" />
                   <NavLink href="/exams" label="過去問演習" />
                   <NavLink href="/practice" label="ランダム演習" />
                   <NavLink href="/mock-exam" label="模擬試験" />
+                  <NavLink href="/diagnosis" label="実力診断" />
+                  <NavLink href="/swipe" label="スワイプ○×" />
                   <NavLink href="/weakness" label="弱点分析" />
                   <NavLink href="/stats" label="学習統計" />
                   <NavLink href="/bookmarks" label="ブックマーク" />
@@ -68,7 +70,7 @@ export default function RootLayout({
                 {/* デスクトップ管理リンク */}
                 <Link
                   href="/admin"
-                  className="hidden md:inline-flex text-sm text-muted-foreground hover:text-foreground transition-colors px-3 py-1.5 rounded-md hover:bg-muted"
+                  className="hidden xl:inline-flex whitespace-nowrap text-sm text-muted-foreground hover:text-foreground transition-colors px-3 py-1.5 rounded-md hover:bg-muted"
                 >
                   管理
                 </Link>

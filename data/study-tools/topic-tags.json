@@ -1,0 +1,167 @@
+{
+  "schema": "shindanshi-tags/v1",
+  "format": "科目コード.論点（例 FIN.fin-inv）。小論点は 科目.論点.トピック（例 FIN.fin-inv.npv）",
+  "subjects": [
+    {
+      "code": "ECO",
+      "name": "経済学・経済政策",
+      "short": "経済",
+      "areas": [
+        {
+          "tag": "ECO.macro-nat",
+          "name": "国民経済計算・指標"
+        },
+        {
+          "tag": "ECO.macro-pol",
+          "name": "マクロ経済政策（IS-LM）"
+        },
+        {
+          "tag": "ECO.micro-cons",
+          "name": "消費者行動・弾力性"
+        },
+        {
+          "tag": "ECO.micro-mkt",
+          "name": "市場構造・市場の失敗"
+        }
+      ]
+    },
+    {
+      "code": "FIN",
+      "name": "財務・会計",
+      "short": "財務",
+      "areas": [
+        {
+          "tag": "FIN.acct-bk",
+          "name": "簿記・財務諸表"
+        },
+        {
+          "tag": "FIN.acct-cost",
+          "name": "原価・CVP分析"
+        },
+        {
+          "tag": "FIN.fin-anly",
+          "name": "経営分析・キャッシュフロー"
+        },
+        {
+          "tag": "FIN.fin-inv",
+          "name": "投資評価・ファイナンス"
+        }
+      ]
+    },
+    {
+      "code": "MGT",
+      "name": "企業経営理論",
+      "short": "企業経営",
+      "areas": [
+        {
+          "tag": "MGT.strat",
+          "name": "経営戦略"
+        },
+        {
+          "tag": "MGT.org",
+          "name": "組織論・モチベーション"
+        },
+        {
+          "tag": "MGT.hrm",
+          "name": "人的資源・労働法規"
+        },
+        {
+          "tag": "MGT.mkt",
+          "name": "マーケティング"
+        }
+      ]
+    },
+    {
+      "code": "OPS",
+      "name": "運営管理",
+      "short": "運営",
+      "areas": [
+        {
+          "tag": "OPS.prod-plan",
+          "name": "生産計画・レイアウト"
+        },
+        {
+          "tag": "OPS.prod-ie",
+          "name": "IE・品質管理"
+        },
+        {
+          "tag": "OPS.store",
+          "name": "店舗・販売管理"
+        },
+        {
+          "tag": "OPS.logi",
+          "name": "物流・流通情報"
+        }
+      ]
+    },
+    {
+      "code": "LAW",
+      "name": "経営法務",
+      "short": "法務",
+      "areas": [
+        {
+          "tag": "LAW.corp",
+          "name": "会社法・機関設計"
+        },
+        {
+          "tag": "LAW.ip",
+          "name": "知的財産権"
+        },
+        {
+          "tag": "LAW.contract",
+          "name": "取引・契約法務"
+        },
+        {
+          "tag": "LAW.restr",
+          "name": "倒産・相続・事業承継"
+        }
+      ]
+    },
+    {
+      "code": "IT",
+      "name": "経営情報システム",
+      "short": "情報",
+      "areas": [
+        {
+          "tag": "IT.base",
+          "name": "情報処理の基礎"
+        },
+        {
+          "tag": "IT.db",
+          "name": "データベース"
+        },
+        {
+          "tag": "IT.net",
+          "name": "ネットワーク・セキュリティ"
+        },
+        {
+          "tag": "IT.mgmt",
+          "name": "開発・運用管理"
+        }
+      ]
+    },
+    {
+      "code": "SME",
+      "name": "中小企業経営・政策",
+      "short": "中小",
+      "areas": [
+        {
+          "tag": "SME.def",
+          "name": "中小企業の定義"
+        },
+        {
+          "tag": "SME.econ",
+          "name": "中小企業の実態"
+        },
+        {
+          "tag": "SME.plan",
+          "name": "計画認定・支援施策"
+        },
+        {
+          "tag": "SME.fin",
+          "name": "共済・金融支援"
+        }
+      ]
+    }
+  ]
+}

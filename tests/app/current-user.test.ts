@@ -14,6 +14,11 @@ describe("進捗を読み書きするファイルは同じユーザーを使う"
     "src/app/exams/page.tsx",
     "src/app/exams/[id]/actions.ts",
     "src/app/exams/[id]/history/page.tsx",
+    // 実力診断とスワイプ○×も同じユーザーで記録する
+    "src/app/diagnosis/page.tsx",
+    "src/app/diagnosis/actions.ts",
+    "src/app/swipe/page.tsx",
+    "src/app/swipe/actions.ts",
   ];
 
   it.each(files)('T-005 AC2 %s に "default-user" が残らず getCurrentUserId を使う', (f) => {

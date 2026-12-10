@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, CalendarCheck, X, BookOpen, Shuffle, Target, BarChart3, Settings, ClipboardCheck, ClipboardList, Bookmark } from "lucide-react";
+import { Menu, CalendarCheck, X, BookOpen, Shuffle, Target, BarChart3, Settings, ClipboardCheck, ClipboardList, Bookmark, Gauge, Layers } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const navItems = [
@@ -12,6 +12,8 @@ const navItems = [
   { href: "/exams", label: "過去問演習", icon: ClipboardList },
   { href: "/practice", label: "ランダム演習", icon: Shuffle },
   { href: "/mock-exam", label: "模擬試験", icon: ClipboardCheck },
+  { href: "/diagnosis", label: "実力診断", icon: Gauge },
+  { href: "/swipe", label: "スワイプ○×", icon: Layers },
   { href: "/weakness", label: "弱点分析", icon: Target },
   { href: "/stats", label: "学習統計", icon: BarChart3 },
   { href: "/bookmarks", label: "ブックマーク", icon: Bookmark },
@@ -23,7 +25,7 @@ export function MobileNav() {
   const pathname = usePathname();
 
   return (
-    <div className="md:hidden">
+    <div className="xl:hidden">
       {/* ハンバーガーボタン */}
       <button
         onClick={() => setIsOpen(!isOpen)}

@@ -1,0 +1,1015 @@
+{
+  "schema": "shindanshi-swipe-questions/v1",
+  "asOf": "2026-12",
+  "note": "自作の○×問題。answer は ○ なら true",
+  "questions": [
+    {
+      "id": "eco-0",
+      "subject": "ECO",
+      "label": "国民経済計算",
+      "tag": "ECO.macro-nat",
+      "statement": "中古品の売買代金は、売買された年のGDPに計上される。",
+      "answer": false,
+      "explanation": "中古品は生産された年にすでに計上済み。計上されるのは仲介業者の手数料（付加価値）だけ。"
+    },
+    {
+      "id": "eco-1",
+      "subject": "ECO",
+      "label": "国民経済計算",
+      "tag": "ECO.macro-nat",
+      "statement": "持ち家の住人が自分に家賃を払ったとみなす「帰属家賃」は、GDPに含まれる。",
+      "answer": true,
+      "explanation": "帰属家賃は市場取引がないがGDPに計上される代表例。農家の自家消費も同様。"
+    },
+    {
+      "id": "eco-2",
+      "subject": "ECO",
+      "label": "弾力性",
+      "tag": "ECO.micro-cons",
+      "statement": "需要の価格弾力性が1より大きい財は、値下げすると売上（総収入）が増える。",
+      "answer": true,
+      "explanation": "弾力的な財は価格を1%下げると需要量が1%超増えるため、総収入は増える。"
+    },
+    {
+      "id": "eco-3",
+      "subject": "ECO",
+      "label": "消費者行動",
+      "tag": "ECO.micro-cons",
+      "statement": "ギッフェン財は、所得効果が代替効果を上回る下級財である。",
+      "answer": true,
+      "explanation": "価格が上がると需要量が増える特殊な財。下級財の中でも所得効果が代替効果より大きいもの。"
+    },
+    {
+      "id": "eco-4",
+      "subject": "ECO",
+      "label": "消費者行動",
+      "tag": "ECO.micro-cons",
+      "statement": "無差別曲線は通常、原点に対して凹（外側に膨らむ）形になる。",
+      "answer": false,
+      "explanation": "限界代替率逓減により、無差別曲線は原点に対して凸（内側にくぼむ）形になる。"
+    },
+    {
+      "id": "eco-5",
+      "subject": "ECO",
+      "label": "生産者行動",
+      "tag": "ECO.micro-mkt",
+      "statement": "完全競争市場の企業は、価格＝限界費用となる生産量を選ぶ。",
+      "answer": true,
+      "explanation": "プライステイカーの利潤最大化条件はP＝MC。"
+    },
+    {
+      "id": "eco-6",
+      "subject": "ECO",
+      "label": "生産者行動",
+      "tag": "ECO.micro-mkt",
+      "statement": "価格が平均可変費用の最低点を下回ると、企業は操業を停止する。",
+      "answer": true,
+      "explanation": "AVCの最低点が操業停止点、ACの最低点が損益分岐点。"
+    },
+    {
+      "id": "eco-7",
+      "subject": "ECO",
+      "label": "不完全競争",
+      "tag": "ECO.micro-mkt",
+      "statement": "独占企業は限界収入＝限界費用の生産量を選び、価格は限界費用を下回る。",
+      "answer": false,
+      "explanation": "MR＝MCで生産量を決め、価格は需要曲線上で決まるため限界費用を上回る。"
+    },
+    {
+      "id": "eco-8",
+      "subject": "ECO",
+      "label": "IS-LM分析",
+      "tag": "ECO.macro-pol",
+      "statement": "拡張的な財政政策はIS曲線を右にシフトさせ、利子率を上昇させる。",
+      "answer": true,
+      "explanation": "利子率の上昇で民間投資が減る現象をクラウディング・アウトという。"
+    },
+    {
+      "id": "eco-9",
+      "subject": "ECO",
+      "label": "IS-LM分析",
+      "tag": "ECO.macro-pol",
+      "statement": "流動性のわなの状態では、金融緩和で利子率を下げて投資を増やす効果が大きい。",
+      "answer": false,
+      "explanation": "LM曲線が水平になり利子率が下がらないため、金融政策は無効。財政政策は有効。"
+    },
+    {
+      "id": "eco-10",
+      "subject": "ECO",
+      "label": "乗数効果",
+      "tag": "ECO.macro-pol",
+      "statement": "限界消費性向が0.8のとき、政府支出乗数は5である。",
+      "answer": true,
+      "explanation": "政府支出乗数＝1÷(1−限界消費性向)＝1÷0.2＝5（税を考えない場合）。"
+    },
+    {
+      "id": "eco-11",
+      "subject": "ECO",
+      "label": "市場の失敗",
+      "tag": "ECO.micro-mkt",
+      "statement": "公共財は、非競合性と非排除性をもつ財である。",
+      "answer": true,
+      "explanation": "同時に多くの人が使え（非競合）、対価を払わない人を排除できない（非排除）。ただ乗りが起きやすい。"
+    },
+    {
+      "id": "eco-12",
+      "subject": "ECO",
+      "label": "市場の失敗",
+      "tag": "ECO.micro-mkt",
+      "statement": "外部不経済がある場合、市場均衡の生産量は社会的に最適な量より少なくなる。",
+      "answer": false,
+      "explanation": "私的費用が社会的費用より小さいため、生産は過大になる。ピグー税などで是正する。"
+    },
+    {
+      "id": "eco-13",
+      "subject": "ECO",
+      "label": "国際経済",
+      "tag": "ECO.macro-pol",
+      "statement": "どの財でも絶対優位をもたない国は、貿易の利益を得られない。",
+      "answer": false,
+      "explanation": "比較優位のある財に特化すれば、絶対優位がなくても双方が貿易の利益を得られる（リカード）。"
+    },
+    {
+      "id": "eco-14",
+      "subject": "ECO",
+      "label": "国際経済",
+      "tag": "ECO.macro-pol",
+      "statement": "自国通貨安（円安）は、一般に輸出を増やす方向に働く。",
+      "answer": true,
+      "explanation": "外貨建てで見た日本製品が安くなり、価格競争力が上がるため。"
+    },
+    {
+      "id": "eco-15",
+      "subject": "ECO",
+      "label": "物価と失業",
+      "tag": "ECO.macro-pol",
+      "statement": "フィリップス曲線は、失業率とインフレ率の右下がりの関係を示す。",
+      "answer": true,
+      "explanation": "失業率が低いほどインフレ率が高い短期のトレードオフ。長期では垂直とする見方もある。"
+    },
+    {
+      "id": "fin-16",
+      "subject": "FIN",
+      "label": "CVP分析",
+      "tag": "FIN.acct-cost",
+      "statement": "損益分岐点売上高は、固定費÷限界利益率で求める。",
+      "answer": true,
+      "explanation": "限界利益率＝1−変動費率。固定費を限界利益で回収できる売上高。"
+    },
+    {
+      "id": "fin-17",
+      "subject": "FIN",
+      "label": "CVP分析",
+      "tag": "FIN.acct-cost",
+      "statement": "安全余裕率が高いほど、売上が減っても赤字になりにくい。",
+      "answer": true,
+      "explanation": "安全余裕率＝(売上高−損益分岐点売上高)÷売上高。余裕の大きさを示す。"
+    },
+    {
+      "id": "fin-18",
+      "subject": "FIN",
+      "label": "経営分析",
+      "tag": "FIN.fin-anly",
+      "statement": "流動比率（流動資産÷流動負債）は、高いほど短期の支払能力が高いとされる。",
+      "answer": true,
+      "explanation": "200%程度が望ましいとされる。より厳しく見るのが当座比率。"
+    },
+    {
+      "id": "fin-19",
+      "subject": "FIN",
+      "label": "経営分析",
+      "tag": "FIN.fin-anly",
+      "statement": "固定長期適合率は、100%を超えている方が安全とされる。",
+      "answer": false,
+      "explanation": "固定資産÷(自己資本＋固定負債)。100%以下なら固定資産を長期資金でまかなえている。"
+    },
+    {
+      "id": "fin-20",
+      "subject": "FIN",
+      "label": "経営分析",
+      "tag": "FIN.fin-anly",
+      "statement": "ROEは、売上高当期純利益率×総資本回転率×財務レバレッジに分解できる。",
+      "answer": true,
+      "explanation": "デュポン・システム。財務レバレッジ＝総資本÷自己資本。"
+    },
+    {
+      "id": "fin-21",
+      "subject": "FIN",
+      "label": "キャッシュフロー計算書",
+      "tag": "FIN.fin-anly",
+      "statement": "間接法では、減価償却費を税引前当期純利益に加算する。",
+      "answer": true,
+      "explanation": "減価償却費は費用だが現金支出を伴わないため、足し戻す。"
+    },
+    {
+      "id": "fin-22",
+      "subject": "FIN",
+      "label": "キャッシュフロー計算書",
+      "tag": "FIN.fin-anly",
+      "statement": "売上債権が増加すると、営業キャッシュフローは増える。",
+      "answer": false,
+      "explanation": "売上を計上しても現金が未回収なので、営業CFは減る（減算する）。"
+    },
+    {
+      "id": "fin-23",
+      "subject": "FIN",
+      "label": "投資の経済性計算",
+      "tag": "FIN.fin-inv",
+      "statement": "正味現在価値（NPV）がプラスの投資案は、採用すべきと判断される。",
+      "answer": true,
+      "explanation": "将来CFの現在価値合計が投資額を上回るため、企業価値が増える。"
+    },
+    {
+      "id": "fin-24",
+      "subject": "FIN",
+      "label": "投資の経済性計算",
+      "tag": "FIN.fin-inv",
+      "statement": "回収期間法は、貨幣の時間価値を考慮した評価方法である。",
+      "answer": false,
+      "explanation": "単純な回収期間法は時間価値も回収後のCFも考慮しない。考慮するのはNPV法やIRR法。"
+    },
+    {
+      "id": "fin-25",
+      "subject": "FIN",
+      "label": "投資の経済性計算",
+      "tag": "FIN.fin-inv",
+      "statement": "内部収益率（IRR）とは、NPVをゼロにする割引率である。",
+      "answer": true,
+      "explanation": "IRRが資本コストを上回れば投資は有利と判断する。"
+    },
+    {
+      "id": "fin-26",
+      "subject": "FIN",
+      "label": "ファイナンス",
+      "tag": "FIN.fin-inv",
+      "statement": "CAPMでβが1より大きい株式は、市場全体より値動きが大きい。",
+      "answer": true,
+      "explanation": "期待収益率＝安全利子率＋β×(市場の期待収益率−安全利子率)。βは市場との連動度。"
+    },
+    {
+      "id": "fin-27",
+      "subject": "FIN",
+      "label": "ファイナンス",
+      "tag": "FIN.fin-inv",
+      "statement": "配当が一定率gで成長する場合、株価は「翌期の配当÷(割引率−g)」で求められる。",
+      "answer": true,
+      "explanation": "定率成長配当割引モデル。割引率がgより大きいことが前提。"
+    },
+    {
+      "id": "fin-28",
+      "subject": "FIN",
+      "label": "資本構成",
+      "tag": "FIN.fin-inv",
+      "statement": "税金のないMM理論では、資本構成は企業価値に影響しない。",
+      "answer": true,
+      "explanation": "法人税を考えると、負債の節税効果の分だけ負債利用企業の価値が高くなる。"
+    },
+    {
+      "id": "fin-29",
+      "subject": "FIN",
+      "label": "財務諸表",
+      "tag": "FIN.acct-bk",
+      "statement": "貸借対照表の「のれん」は、無形固定資産に計上される。",
+      "answer": true,
+      "explanation": "日本基準では20年以内で規則的に償却する。"
+    },
+    {
+      "id": "fin-30",
+      "subject": "FIN",
+      "label": "簿記",
+      "tag": "FIN.acct-bk",
+      "statement": "商品を掛けで仕入れたときは、貸方に「売掛金」を記入する。",
+      "answer": false,
+      "explanation": "仕入の掛けは買掛金（負債）。売掛金は掛けで売ったときの資産。"
+    },
+    {
+      "id": "fin-31",
+      "subject": "FIN",
+      "label": "棚卸資産",
+      "tag": "FIN.acct-bk",
+      "statement": "物価上昇局面では、先入先出法は総平均法より売上原価が小さくなる。",
+      "answer": true,
+      "explanation": "古く安い単価から払い出すため売上原価が小さく、利益と期末在庫が大きくなる。"
+    },
+    {
+      "id": "mgmt-32",
+      "subject": "MGT",
+      "label": "経営戦略",
+      "tag": "MGT.strat",
+      "statement": "PPMの「花形」は、市場成長率と相対的市場シェアがともに高い事業である。",
+      "answer": true,
+      "explanation": "シェア維持に投資も必要なため、資金流入と流出がともに大きい。"
+    },
+    {
+      "id": "mgmt-33",
+      "subject": "MGT",
+      "label": "経営戦略",
+      "tag": "MGT.strat",
+      "statement": "PPMの「金のなる木」は、他の事業への資金供給源になりやすい。",
+      "answer": true,
+      "explanation": "低成長でシェアが高く、投資が少なくて済むため資金を生む。"
+    },
+    {
+      "id": "mgmt-34",
+      "subject": "MGT",
+      "label": "競争戦略",
+      "tag": "MGT.strat",
+      "statement": "ポーターの5フォースには「補完財の脅威」が含まれる。",
+      "answer": false,
+      "explanation": "5つは新規参入・代替品・買い手・売り手・既存企業間の競争。"
+    },
+    {
+      "id": "mgmt-35",
+      "subject": "MGT",
+      "label": "競争戦略",
+      "tag": "MGT.strat",
+      "statement": "ポーターの基本戦略は、コストリーダーシップ・差別化・集中の3つである。",
+      "answer": true,
+      "explanation": "どれにも徹しない状態は「スタック・イン・ザ・ミドル」と呼ばれる。"
+    },
+    {
+      "id": "mgmt-36",
+      "subject": "MGT",
+      "label": "成長戦略",
+      "tag": "MGT.strat",
+      "statement": "アンゾフの成長ベクトルで、既存製品を新市場に投入するのは「多角化」である。",
+      "answer": false,
+      "explanation": "それは新市場開拓（市場開発）。多角化は新製品×新市場。"
+    },
+    {
+      "id": "mgmt-37",
+      "subject": "MGT",
+      "label": "経営資源",
+      "tag": "MGT.strat",
+      "statement": "VRIO分析のIは、Imitability（模倣困難性）である。",
+      "answer": true,
+      "explanation": "Value・Rarity・Imitability・Organization の4つで持続的競争優位を見る。"
+    },
+    {
+      "id": "mgmt-38",
+      "subject": "MGT",
+      "label": "モチベーション",
+      "tag": "MGT.org",
+      "statement": "マズローの欲求階層説で、最上位は自己実現欲求である。",
+      "answer": true,
+      "explanation": "生理的→安全→社会的（所属と愛）→承認→自己実現の順。"
+    },
+    {
+      "id": "mgmt-39",
+      "subject": "MGT",
+      "label": "モチベーション",
+      "tag": "MGT.org",
+      "statement": "ハーズバーグの二要因理論では、給与は「動機づけ要因」に分類される。",
+      "answer": false,
+      "explanation": "給与は衛生要因。満たされないと不満になるが、満たしても意欲は高まりにくい。"
+    },
+    {
+      "id": "mgmt-40",
+      "subject": "MGT",
+      "label": "組織構造",
+      "tag": "MGT.org",
+      "statement": "機能別組織は、事業部制組織に比べて専門性を高めやすい。",
+      "answer": true,
+      "explanation": "職能ごとに集約するため規模の経済と専門化が進む。一方で全社調整はトップに集中する。"
+    },
+    {
+      "id": "mgmt-41",
+      "subject": "MGT",
+      "label": "組織構造",
+      "tag": "MGT.org",
+      "statement": "マトリックス組織では、ツーボス・システムによる指揮命令の混乱が起こりやすい。",
+      "answer": true,
+      "explanation": "機能と事業（またはプロジェクト）の2系統の上司をもつため。"
+    },
+    {
+      "id": "mgmt-42",
+      "subject": "MGT",
+      "label": "人的資源管理",
+      "tag": "MGT.hrm",
+      "statement": "労働基準法の法定労働時間は、原則1日8時間・1週40時間である。",
+      "answer": true,
+      "explanation": "これを超えて働かせるには36協定の締結・届出と割増賃金が必要。"
+    },
+    {
+      "id": "mgmt-43",
+      "subject": "MGT",
+      "label": "人的資源管理",
+      "tag": "MGT.hrm",
+      "statement": "36協定を結べば、時間外労働に上限はない。",
+      "answer": false,
+      "explanation": "原則月45時間・年360時間の上限があり、特別条項でも年720時間などの上限がある。"
+    },
+    {
+      "id": "mgmt-44",
+      "subject": "MGT",
+      "label": "マーケティング",
+      "tag": "MGT.mkt",
+      "statement": "製品ライフサイクルの導入期は、一般に競合が多く価格競争が激しい。",
+      "answer": false,
+      "explanation": "競合が多く価格競争が激しいのは成熟期。導入期は認知の獲得が課題。"
+    },
+    {
+      "id": "mgmt-45",
+      "subject": "MGT",
+      "label": "マーケティング",
+      "tag": "MGT.mkt",
+      "statement": "マーケティングの4Pは、Product・Price・Place・Promotionである。",
+      "answer": true,
+      "explanation": "買い手視点で捉え直したのが4C（顧客価値・コスト・利便性・コミュニケーション）。"
+    },
+    {
+      "id": "mgmt-46",
+      "subject": "MGT",
+      "label": "マーケティング",
+      "tag": "MGT.mkt",
+      "statement": "浸透価格戦略は、新製品の価格を高く設定して早期に投資回収する戦略である。",
+      "answer": false,
+      "explanation": "それは上澄み吸収（スキミング）価格戦略。浸透価格は低価格で一気にシェアを取る。"
+    },
+    {
+      "id": "mgmt-47",
+      "subject": "MGT",
+      "label": "消費者行動",
+      "tag": "MGT.mkt",
+      "statement": "イノベーター理論では、採用の早い順にイノベーター→アーリーアダプター→アーリーマジョリティとなる。",
+      "answer": true,
+      "explanation": "その後レイトマジョリティ、ラガードと続く。"
+    },
+    {
+      "id": "ops-48",
+      "subject": "OPS",
+      "label": "在庫管理",
+      "tag": "OPS.prod-plan",
+      "statement": "ABC分析では、金額の大きい少数の品目をA品目として重点管理する。",
+      "answer": true,
+      "explanation": "パレートの法則に基づく重点管理。C品目は簡便な管理で済ませる。"
+    },
+    {
+      "id": "ops-49",
+      "subject": "OPS",
+      "label": "在庫管理",
+      "tag": "OPS.prod-plan",
+      "statement": "経済的発注量（EOQ）は、発注費用と在庫保管費用の合計が最小になる発注量である。",
+      "answer": true,
+      "explanation": "EOQ＝√(2×年間需要量×1回の発注費÷単位あたり年間保管費)。"
+    },
+    {
+      "id": "ops-50",
+      "subject": "OPS",
+      "label": "在庫管理",
+      "tag": "OPS.prod-plan",
+      "statement": "定期発注方式は、在庫が発注点を下回ったときに一定量を発注する方式である。",
+      "answer": false,
+      "explanation": "それは定量発注方式。定期発注方式は決まった間隔で、そのつど量を計算して発注する。"
+    },
+    {
+      "id": "ops-51",
+      "subject": "OPS",
+      "label": "生産方式",
+      "tag": "OPS.prod-plan",
+      "statement": "ライン生産のサイクルタイムは、生産可能時間÷計画生産量で求める。",
+      "answer": true,
+      "explanation": "1個あたりに使える時間。これより長い工程がボトルネックになる。"
+    },
+    {
+      "id": "ops-52",
+      "subject": "OPS",
+      "label": "生産方式",
+      "tag": "OPS.prod-plan",
+      "statement": "トヨタ生産方式の「かんばん」は、後工程が前工程へ必要な分を引き取る仕組みである。",
+      "answer": true,
+      "explanation": "後工程引取り（プル方式）で、つくり過ぎのムダを防ぐ。"
+    },
+    {
+      "id": "ops-53",
+      "subject": "OPS",
+      "label": "工場計画",
+      "tag": "OPS.prod-plan",
+      "statement": "多品種少量生産には、製品別（ライン）レイアウトが適している。",
+      "answer": false,
+      "explanation": "多品種少量は機能別（工程別）レイアウト、少品種多量は製品別レイアウトが基本。"
+    },
+    {
+      "id": "ops-54",
+      "subject": "OPS",
+      "label": "品質管理",
+      "tag": "OPS.prod-ie",
+      "statement": "パレート図は、項目を件数の多い順に並べ、累積比率の折れ線を重ねた図である。",
+      "answer": true,
+      "explanation": "重点的に対策すべき項目を見つけるQC七つ道具の一つ。"
+    },
+    {
+      "id": "ops-55",
+      "subject": "OPS",
+      "label": "品質管理",
+      "tag": "OPS.prod-ie",
+      "statement": "特性要因図は、結果と原因の関係を魚の骨のように整理した図である。",
+      "answer": true,
+      "explanation": "フィッシュボーン図とも呼ぶ。原因を4M（人・機械・材料・方法）などで分類する。"
+    },
+    {
+      "id": "ops-56",
+      "subject": "OPS",
+      "label": "作業管理",
+      "tag": "OPS.prod-ie",
+      "statement": "改善の原則ECRSは、結合→排除→交換→簡素化の順に検討する。",
+      "answer": false,
+      "explanation": "排除（Eliminate）→結合（Combine）→交換（Rearrange）→簡素化（Simplify）の順。"
+    },
+    {
+      "id": "ops-57",
+      "subject": "OPS",
+      "label": "作業管理",
+      "tag": "OPS.prod-ie",
+      "statement": "ワークサンプリング法は、対象を連続して観測し続ける方法である。",
+      "answer": false,
+      "explanation": "ランダムな時刻に瞬間的に観測し、統計的に稼働率を推定する方法。連続観測は時間研究。"
+    },
+    {
+      "id": "ops-58",
+      "subject": "OPS",
+      "label": "生産計画",
+      "tag": "OPS.prod-plan",
+      "statement": "進捗管理は、日程計画に対する作業の進み具合を把握し調整する活動である。",
+      "answer": true,
+      "explanation": "生産統制の一つ。遅れを見つけたら対策をとる。"
+    },
+    {
+      "id": "ops-59",
+      "subject": "OPS",
+      "label": "店舗・販売管理",
+      "tag": "OPS.store",
+      "statement": "商品回転率が高いほど、在庫が効率よく売れていることを示す。",
+      "answer": true,
+      "explanation": "商品回転率＝売上高÷平均在庫高（売価）。"
+    },
+    {
+      "id": "ops-60",
+      "subject": "OPS",
+      "label": "商品管理",
+      "tag": "OPS.store",
+      "statement": "売上総利益率30%、売価1,000円の商品の原価は300円である。",
+      "answer": false,
+      "explanation": "原価＝1,000円×(1−0.3)＝700円。300円は粗利。"
+    },
+    {
+      "id": "ops-61",
+      "subject": "OPS",
+      "label": "店舗施設",
+      "tag": "OPS.store",
+      "statement": "大規模小売店舗立地法の対象は、店舗面積が1,000㎡を超える店舗である。",
+      "answer": true,
+      "explanation": "周辺の生活環境（交通・騒音・廃棄物など）への配慮を求める法律。"
+    },
+    {
+      "id": "ops-62",
+      "subject": "OPS",
+      "label": "物流",
+      "tag": "OPS.logi",
+      "statement": "クロスドッキングは、物流センターで長期保管してから出荷する方式である。",
+      "answer": false,
+      "explanation": "入荷した商品をほとんど保管せず、仕分けしてすぐ出荷する方式。"
+    },
+    {
+      "id": "ops-63",
+      "subject": "OPS",
+      "label": "流通情報システム",
+      "tag": "OPS.logi",
+      "statement": "JANコードの最後の1桁は、チェックデジットである。",
+      "answer": true,
+      "explanation": "読み取り誤りを検出するための数字。先頭は事業者（国）コード。"
+    },
+    {
+      "id": "law-64",
+      "subject": "LAW",
+      "label": "会社法",
+      "tag": "LAW.corp",
+      "statement": "株式会社を設立するには、最低資本金1,000万円が必要である。",
+      "answer": false,
+      "explanation": "最低資本金制度は廃止され、資本金1円から設立できる。"
+    },
+    {
+      "id": "law-65",
+      "subject": "LAW",
+      "label": "会社法",
+      "tag": "LAW.corp",
+      "statement": "合同会社の社員（出資者）は、原則として有限責任である。",
+      "answer": true,
+      "explanation": "合同会社は全員が有限責任社員の持分会社。合名会社は全員が無限責任。"
+    },
+    {
+      "id": "law-66",
+      "subject": "LAW",
+      "label": "機関設計",
+      "tag": "LAW.corp",
+      "statement": "取締役会設置会社では、取締役は3人以上必要である。",
+      "answer": true,
+      "explanation": "取締役会を置かない会社は1人以上でよい。"
+    },
+    {
+      "id": "law-67",
+      "subject": "LAW",
+      "label": "機関設計",
+      "tag": "LAW.corp",
+      "statement": "公開会社でない株式会社でも、取締役会の設置は義務である。",
+      "answer": false,
+      "explanation": "非公開会社では取締役会の設置は任意。公開会社では義務。"
+    },
+    {
+      "id": "law-68",
+      "subject": "LAW",
+      "label": "組織再編",
+      "tag": "LAW.corp",
+      "statement": "吸収合併では、消滅会社の権利義務は存続会社に包括的に承継される。",
+      "answer": true,
+      "explanation": "個別の移転手続は原則不要。株主総会の特別決議や債権者保護手続が必要。"
+    },
+    {
+      "id": "law-69",
+      "subject": "LAW",
+      "label": "産業財産権",
+      "tag": "LAW.ip",
+      "statement": "特許権の存続期間は、原則として出願日から20年である。",
+      "answer": true,
+      "explanation": "医薬品などは延長登録制度がある。"
+    },
+    {
+      "id": "law-70",
+      "subject": "LAW",
+      "label": "産業財産権",
+      "tag": "LAW.ip",
+      "statement": "実用新案権は、実体審査を経て登録される。",
+      "answer": false,
+      "explanation": "実用新案は方式審査・基礎的要件の審査だけで登録される無審査主義。権利行使には技術評価書の提示が必要。"
+    },
+    {
+      "id": "law-71",
+      "subject": "LAW",
+      "label": "産業財産権",
+      "tag": "LAW.ip",
+      "statement": "意匠権の存続期間は、意匠登録出願の日から25年である。",
+      "answer": true,
+      "explanation": "2020年4月1日以降の出願が対象。それ以前は登録から20年。"
+    },
+    {
+      "id": "law-72",
+      "subject": "LAW",
+      "label": "産業財産権",
+      "tag": "LAW.ip",
+      "statement": "商標権の存続期間は登録から10年で、更新登録により何度でも更新できる。",
+      "answer": true,
+      "explanation": "使い続ける限り権利を維持できるのが商標権の特徴。"
+    },
+    {
+      "id": "law-73",
+      "subject": "LAW",
+      "label": "著作権",
+      "tag": "LAW.ip",
+      "statement": "著作権は、登録しなくても創作した時点で発生する。",
+      "answer": true,
+      "explanation": "無方式主義。登録制度はあるが権利の発生要件ではない。"
+    },
+    {
+      "id": "law-74",
+      "subject": "LAW",
+      "label": "著作権",
+      "tag": "LAW.ip",
+      "statement": "著作権（財産権）の保護期間は、原則として著作者の死後50年である。",
+      "answer": false,
+      "explanation": "2018年の改正で原則死後70年に延長された。"
+    },
+    {
+      "id": "law-75",
+      "subject": "LAW",
+      "label": "民法",
+      "tag": "LAW.contract",
+      "statement": "契約は原則として、当事者の意思表示の合致だけで成立する。",
+      "answer": true,
+      "explanation": "諾成契約が原則。書面は原則として成立要件ではない（保証契約などは例外）。"
+    },
+    {
+      "id": "law-76",
+      "subject": "LAW",
+      "label": "取引関連法規",
+      "tag": "LAW.contract",
+      "statement": "取適法（旧下請法）の施行により、委託事業者が代金を手形で支払うことは禁止された。",
+      "answer": true,
+      "explanation": "2026年1月1日施行。手形払いの禁止や、協議に応じない一方的な代金決定の禁止が加わった。"
+    },
+    {
+      "id": "law-77",
+      "subject": "LAW",
+      "label": "不正競争防止法",
+      "tag": "LAW.ip",
+      "statement": "営業秘密の要件は、秘密管理性・有用性・非公知性の3つである。",
+      "answer": true,
+      "explanation": "3つすべてを満たす情報が営業秘密として保護される。"
+    },
+    {
+      "id": "law-78",
+      "subject": "LAW",
+      "label": "独占禁止法",
+      "tag": "LAW.contract",
+      "statement": "優越的地位の濫用は、独占禁止法の「不公正な取引方法」の一つである。",
+      "answer": true,
+      "explanation": "取引上の優越的地位を利用して、相手方に不当に不利益を与える行為。"
+    },
+    {
+      "id": "law-79",
+      "subject": "LAW",
+      "label": "倒産法制",
+      "tag": "LAW.restr",
+      "statement": "民事再生法は、原則として経営陣が退任し、管財人が経営を引き継ぐ手続である。",
+      "answer": false,
+      "explanation": "民事再生は原則として現経営陣が経営を続けるDIP型。管財人が入るのは会社更生法が原則。"
+    },
+    {
+      "id": "it-80",
+      "subject": "IT",
+      "label": "ハードウェア",
+      "tag": "IT.base",
+      "statement": "メインメモリのDRAMは、電源を切ると内容が消える揮発性メモリである。",
+      "answer": true,
+      "explanation": "定期的なリフレッシュが必要。SRAMは高速でキャッシュメモリに使われる。"
+    },
+    {
+      "id": "it-81",
+      "subject": "IT",
+      "label": "ハードウェア",
+      "tag": "IT.base",
+      "statement": "キャッシュメモリは、CPUと主記憶の速度差を埋めるために使われる。",
+      "answer": true,
+      "explanation": "よく使うデータを高速な記憶装置に置き、実効アクセス時間を短くする。"
+    },
+    {
+      "id": "it-82",
+      "subject": "IT",
+      "label": "ハードウェア",
+      "tag": "IT.base",
+      "statement": "RAID1は、同じデータを2台以上のディスクに書き込むミラーリングである。",
+      "answer": true,
+      "explanation": "1台が壊れても残りで運用できるが、使える容量は半分になる。"
+    },
+    {
+      "id": "it-83",
+      "subject": "IT",
+      "label": "ハードウェア",
+      "tag": "IT.base",
+      "statement": "RAID0は、パリティ情報により1台のディスク故障に耐えられる。",
+      "answer": false,
+      "explanation": "RAID0はストライピングで冗長性はない。パリティで1台の故障に耐えるのはRAID5。"
+    },
+    {
+      "id": "it-84",
+      "subject": "IT",
+      "label": "データベース",
+      "tag": "IT.db",
+      "statement": "正規化は主に、データの重複を減らし更新時の不整合を防ぐために行う。",
+      "answer": true,
+      "explanation": "第1〜第3正規形の順に、繰り返し項目・部分関数従属・推移的関数従属を取り除く。"
+    },
+    {
+      "id": "it-85",
+      "subject": "IT",
+      "label": "データベース",
+      "tag": "IT.db",
+      "statement": "SQLで条件に合う行を絞り込むのはGROUP BY句である。",
+      "answer": false,
+      "explanation": "行の絞り込みはWHERE句。GROUP BYは集約、集約後の絞り込みはHAVING句。"
+    },
+    {
+      "id": "it-86",
+      "subject": "IT",
+      "label": "ネットワーク",
+      "tag": "IT.net",
+      "statement": "IPv6のアドレス長は128ビットである。",
+      "answer": true,
+      "explanation": "IPv4は32ビット。"
+    },
+    {
+      "id": "it-87",
+      "subject": "IT",
+      "label": "ネットワーク",
+      "tag": "IT.net",
+      "statement": "DNSは、IPアドレスをMACアドレスに変換する仕組みである。",
+      "answer": false,
+      "explanation": "DNSはドメイン名とIPアドレスを対応づける。IPアドレスからMACアドレスを求めるのはARP。"
+    },
+    {
+      "id": "it-88",
+      "subject": "IT",
+      "label": "セキュリティ",
+      "tag": "IT.net",
+      "statement": "公開鍵暗号方式では、受信者の公開鍵で暗号化し、受信者の秘密鍵で復号する。",
+      "answer": true,
+      "explanation": "秘密鍵を持つ受信者だけが復号できる。"
+    },
+    {
+      "id": "it-89",
+      "subject": "IT",
+      "label": "セキュリティ",
+      "tag": "IT.net",
+      "statement": "デジタル署名では、送信者の公開鍵で署名し、送信者の秘密鍵で検証する。",
+      "answer": false,
+      "explanation": "逆。送信者の秘密鍵で署名し、誰でも持てる送信者の公開鍵で検証する。"
+    },
+    {
+      "id": "it-90",
+      "subject": "IT",
+      "label": "セキュリティ",
+      "tag": "IT.net",
+      "statement": "フィッシングは、本物そっくりの偽サイトに誘導して認証情報などを盗む手口である。",
+      "answer": true,
+      "explanation": "メールやSMSのリンクから誘導されることが多い。"
+    },
+    {
+      "id": "it-91",
+      "subject": "IT",
+      "label": "開発手法",
+      "tag": "IT.mgmt",
+      "statement": "ウォーターフォールモデルは、工程を順に進め、原則として前工程に戻らない開発手法である。",
+      "answer": true,
+      "explanation": "要件が固まっている大規模開発向き。手戻りのコストが大きい。"
+    },
+    {
+      "id": "it-92",
+      "subject": "IT",
+      "label": "開発手法",
+      "tag": "IT.mgmt",
+      "statement": "スクラムでは、一定期間の開発サイクルを「スプリント」と呼ぶ。",
+      "answer": true,
+      "explanation": "通常1〜4週間。プロダクトオーナー・スクラムマスター・開発者の役割がある。"
+    },
+    {
+      "id": "it-93",
+      "subject": "IT",
+      "label": "テスト",
+      "tag": "IT.mgmt",
+      "statement": "ブラックボックステストは、プログラムの内部構造に着目してテストケースを作る。",
+      "answer": false,
+      "explanation": "それはホワイトボックステスト。ブラックボックスは入力と出力（仕様）に着目する。"
+    },
+    {
+      "id": "it-94",
+      "subject": "IT",
+      "label": "クラウド",
+      "tag": "IT.mgmt",
+      "statement": "SaaSは、アプリケーションをインターネット経由でサービスとして提供する形態である。",
+      "answer": true,
+      "explanation": "PaaSは開発・実行環境、IaaSはサーバなどの基盤を提供する。"
+    },
+    {
+      "id": "it-95",
+      "subject": "IT",
+      "label": "プロジェクト管理",
+      "tag": "IT.mgmt",
+      "statement": "ファンクションポイント法は、プログラムの行数から開発規模を見積もる方法である。",
+      "answer": false,
+      "explanation": "機能の数と複雑さから見積もる方法。行数を使うのはLOC（ステップ数）法。"
+    },
+    {
+      "id": "sme-96",
+      "subject": "SME",
+      "label": "中小企業の定義",
+      "tag": "SME.def",
+      "statement": "中小企業基本法で、製造業の中小企業者は「資本金3億円以下または従業員300人以下」である。",
+      "answer": true,
+      "explanation": "資本金か従業員のどちらか一方を満たせばよい。"
+    },
+    {
+      "id": "sme-97",
+      "subject": "SME",
+      "label": "中小企業の定義",
+      "tag": "SME.def",
+      "statement": "小売業の中小企業者は「資本金5千万円以下または従業員100人以下」である。",
+      "answer": false,
+      "explanation": "小売業は資本金5千万円以下または従業員50人以下。100人はサービス業。"
+    },
+    {
+      "id": "sme-98",
+      "subject": "SME",
+      "label": "中小企業の定義",
+      "tag": "SME.def",
+      "statement": "卸売業の中小企業者は「資本金1億円以下または従業員100人以下」である。",
+      "answer": true,
+      "explanation": "製造業その他3億・300人、卸売1億・100人、小売5千万・50人、サービス5千万・100人。"
+    },
+    {
+      "id": "sme-99",
+      "subject": "SME",
+      "label": "中小企業の定義",
+      "tag": "SME.def",
+      "statement": "小規模企業者は、商業・サービス業では従業員5人以下である。",
+      "answer": true,
+      "explanation": "商業（卸・小売）とサービス業は5人以下、製造業その他は20人以下。"
+    },
+    {
+      "id": "sme-100",
+      "subject": "SME",
+      "label": "中小企業の定義",
+      "tag": "SME.def",
+      "statement": "製造業その他の小規模企業者は、従業員10人以下である。",
+      "answer": false,
+      "explanation": "製造業その他は20人以下。"
+    },
+    {
+      "id": "sme-101",
+      "subject": "SME",
+      "label": "中小企業の現状",
+      "tag": "SME.econ",
+      "statement": "中小企業は、日本の企業数の約99.7%を占める。",
+      "answer": true,
+      "explanation": "中小企業白書で毎年示される基本数値。"
+    },
+    {
+      "id": "sme-102",
+      "subject": "SME",
+      "label": "中小企業の現状",
+      "tag": "SME.econ",
+      "statement": "中小企業が占める雇用の割合は、約3割にとどまる。",
+      "answer": false,
+      "explanation": "中小企業・小規模事業者は雇用の約7割を占める。"
+    },
+    {
+      "id": "sme-103",
+      "subject": "SME",
+      "label": "共済制度",
+      "tag": "SME.fin",
+      "statement": "経営セーフティ共済では、取引先の倒産時に掛金総額の10倍まで無担保・無保証人で借りられる。",
+      "answer": true,
+      "explanation": "中小企業倒産防止共済の通称。貸付の上限は8,000万円。"
+    },
+    {
+      "id": "sme-104",
+      "subject": "SME",
+      "label": "共済制度",
+      "tag": "SME.fin",
+      "statement": "小規模企業共済は、小規模企業の経営者や役員の廃業・退職に備える制度である。",
+      "answer": true,
+      "explanation": "「経営者の退職金」と呼ばれ、掛金は全額所得控除の対象。"
+    },
+    {
+      "id": "sme-105",
+      "subject": "SME",
+      "label": "金融支援",
+      "tag": "SME.fin",
+      "statement": "信用保証協会の責任共有制度では、原則として金融機関も融資額の20%のリスクを負う。",
+      "answer": true,
+      "explanation": "協会が80%、金融機関が20%を負担する。小口零細企業保証などは対象外。"
+    },
+    {
+      "id": "sme-106",
+      "subject": "SME",
+      "label": "経営革新・経営力向上",
+      "tag": "SME.plan",
+      "statement": "経営革新計画の承認を受けると、政府系金融機関の低利融資などの支援を受けられる。",
+      "answer": true,
+      "explanation": "中小企業等経営強化法に基づく。新商品開発や新たな提供方式などの取組が対象。"
+    },
+    {
+      "id": "sme-107",
+      "subject": "SME",
+      "label": "経営革新・経営力向上",
+      "tag": "SME.plan",
+      "statement": "経営力向上計画の認定を受けると、一定の設備投資で税制優遇を受けられる場合がある。",
+      "answer": true,
+      "explanation": "中小企業経営強化税制（即時償却または税額控除）など。"
+    },
+    {
+      "id": "sme-108",
+      "subject": "SME",
+      "label": "支援機関",
+      "tag": "SME.plan",
+      "statement": "事業承継・引継ぎ支援センターは、各都道府県に設置され、事業承継やM&Aの相談に応じる。",
+      "answer": true,
+      "explanation": "国が設置する公的相談窓口。"
+    },
+    {
+      "id": "sme-109",
+      "subject": "SME",
+      "label": "支援機関",
+      "tag": "SME.plan",
+      "statement": "よろず支援拠点は、市区町村ごとに設置されている経営相談所である。",
+      "answer": false,
+      "explanation": "よろず支援拠点は国が各都道府県に設置する無料の経営相談所。"
+    },
+    {
+      "id": "sme-110",
+      "subject": "SME",
+      "label": "中小企業政策の体系",
+      "tag": "SME.plan",
+      "statement": "小規模企業振興基本法は、小規模企業の事業の持続的発展を基本原則としている。",
+      "answer": true,
+      "explanation": "2014年制定。成長発展だけでなく持続的発展を位置づけた。"
+    },
+    {
+      "id": "sme-111",
+      "subject": "SME",
+      "label": "取引適正化",
+      "tag": "SME.plan",
+      "statement": "取適法では、資本金基準に加えて従業員数基準（製造委託等は300人など）が追加された。",
+      "answer": true,
+      "explanation": "2026年1月1日施行。役務提供委託等は100人。特定運送委託も対象に加わった。"
+    }
+  ]
+}
