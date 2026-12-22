@@ -13,6 +13,7 @@ npm run db:up        # ローカルPostgreSQL起動（docker compose）
 npm run dev          # 開発サーバー (localhost:40000)
 npm run build        # ビルド
 npm run lint         # ESLint
+npm test             # Vitest（tests/）
 npm run db:push      # スキーマ反映（Prisma Client の再生成も行う）
 npm run db:seed      # シードデータ
 npm run db:studio    # Prisma Studio
@@ -26,6 +27,7 @@ npm run db:studio    # Prisma Studio
 - `src/lib/` - ユーティリティ・Prismaクライアント
 - `src/generated/prisma/` - Prisma Client の生成物（git 管理外。`npx prisma generate` で作られる）
 - `prisma/` - スキーマ・シードデータ（接続先は `prisma.config.ts`）
+- `mobile/` - 自分用の iPhone アプリ（Expo）。問題と採点のロジックはサイトの `data/study-tools/` と `src/lib/` を共有する。サイトの lint・型チェックの対象外で、CI の `mobile` ジョブで確かめる（`docs/decisions/0017-ios-app.md`、`mobile/README.md`）
 
 ### Prisma 7 の使い方
 - `PrismaClient` は `@/lib/prisma` の `prisma` を使う。型・enum は `@/generated/prisma/client`（サーバー）、Client Component からは `@/generated/prisma/enums` を import する。`@prisma/client` からは import しない
@@ -71,23 +73,10 @@ npm run db:studio    # Prisma Studio
 
 ## エージェント活用
 
-以下のエージェントを積極的に使用すること：
+`task-planner` と `implementation-code-reviewer` は手元の環境のサブエージェント（このリポジトリには定義がない）。サブエージェントは呼ぶたびに文脈を読み直すので、手間を上回る効果があるときに使う。
 
-### task-planner
-- **用途**: 機能計画、タスク分解、実装戦略の策定
-- **使用タイミング**:
-  - 新機能の実装前
-  - 複数の要件が含まれるタスク
-  - 実装順序や優先度の整理が必要な時
-- **例**: 「クイズ結果の統計ページを追加したい」「認証機能を実装したい」
-
-### implementation-code-reviewer
-- **用途**: 実装完了後のコードレビュー
-- **使用タイミング**:
-  - コンポーネント・機能の実装完了時
-  - Server Actionsの実装後
-  - Prismaスキーマ変更後
-- **レビュー観点**: 実装粒度、パフォーマンス、アンチパターン、セキュリティ
+- **task-planner**: 要件が複数あり、実装順や優先度の整理が要る新機能の前に使う（例: 「クイズ結果の統計ページを追加したい」「認証機能を実装したい」）。1か所で済む修正には使わない
+- **implementation-code-reviewer**: Prismaスキーマの変更、Server Actions の追加・変更、複数ファイルにまたがる機能の実装のあとに使う。観点は実装粒度、パフォーマンス、アンチパターン、セキュリティ
 
 ## 注意事項
 
